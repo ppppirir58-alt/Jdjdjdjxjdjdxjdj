@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ذكاء المستقبل - Abdullh</title>
+  <style>
+    body {
+      background-color: #0f172a;
+      color: white;
+      font-family: "Cairo", sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+    h1 {
+      color: #00ffcc;
+      margin-top: 30px;
+    }
+    .container {
+      width: 90%;
+      margin: auto;
+      padding: 20px;
+    }
+    .tool {
+      background-color: #1e293b;
+      border-radius: 15px;
+      padding: 15px;
+      margin: 15px 0;
+      box-shadow: 0 0 10px rgba(255,255,255,0.1);
+    }
+    .tool h2 {
+      color: #fff;
+    }
+    .tool p {
+      color: #ccc;
+    }
+    .btn {
+      background: linear-gradient(90deg, #6d28d9, #9333ea);
+      border: none;
+      border-radius: 8px;
+      color: white;
+      padding: 10px 20px;
+      margin-top: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      opacity: 0.8;
+    }
+    .rating {
+      color: gold;
+      font-size: 18px;
+      margin-top: 5px;
+    }
+    .footer {
+      margin-top: 40px;
+      font-size: 14px;
+      color: #aaa;
+    }
+    .lang-btn {
+      position: fixed;
+      top: 15px;
+      left: 15px;
+      background: #2563eb;
+      border: none;
+      color: white;
+      border-radius: 10px;
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+    #moreTools {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<button class="lang-btn" onclick="toggleLang()">English</button>
+
+<div class="container">
+  <h1>ذكاء المستقبل 🚀</h1>
+  <h3>إعداد وتصميم: Abdullh</h3>
+  <p>هل تعلم أن مشكلتك يمكن أن تتحول إلى فرصة؟ أدوات الذكاء الاصطناعي تمنحك القوة لتحويل أفكارك إلى مشاريع ناجحة بسهولة واحترافية.</p>
+
+  <div id="toolsList"></div>
+
+  <button class="btn" onclick="showMore()">عرض المزيد من الأدوات</button>
+
+  <div class="footer">
+    للتواصل: <a href="mailto:hshwjeshsjdjee@gmail.com" style="color:#60a5fa;">hshwjeshsjdjee@gmail.com</a>
+  </div>
+</div>
+
+<script>
+  const tools = [
+    {name: "ChatGPT", desc: "مساعد ذكي لإنشاء نصوص ومقالات وأفكار مبتكرة بسرعة.", rating: 5},
+    {name: "DALL·E", desc: "توليد صور وفنون رقمية من النصوص بسهولة.", rating: 5},
+    {name: "Canva AI", desc: "تصميم شعارات ورسومات ومحتوى بصري باستخدام الذكاء الاصطناعي.", rating: 4},
+    {name: "Notion AI", desc: "تنظيم الأفكار وكتابة المحتوى وإدارة المشاريع بذكاء.", rating: 5},
+    {name: "Midjourney", desc: "إنشاء صور مذهلة بأسلوب فني احترافي.", rating: 5},
+    {name: "Runway ML", desc: "تحرير الفيديوهات تلقائيًا باستخدام الذكاء الاصطناعي.", rating: 4},
+    {name: "Copy.ai", desc: "كتابة محتوى تسويقي باحترافية خلال ثوانٍ.", rating: 5},
+    {name: "Jasper", desc: "إنشاء مقالات ومنشورات إبداعية بسرعة.", rating: 5},
+    {name: "Synthesia", desc: "صناعة فيديوهات احترافية باستخدام شخصيات رقمية.", rating: 5},
+    {name: "Soundraw", desc: "تأليف موسيقى أصلية تلقائيًا.", rating: 4},
+    {name: "Beautiful.ai", desc: "تصميم عروض تقديمية احترافية.", rating: 5},
+    {name: "SurferSEO", desc: "تحسين مقالاتك لمحركات البحث تلقائيًا.", rating: 4},
+    {name: "Writesonic", desc: "مساعد كتابة ذكي لإنشاء محتوى تسويقي.", rating: 5},
+    {name: "Pictory", desc: "تحويل النصوص إلى فيديوهات تلقائيًا.", rating: 4},
+    {name: "Lumen5", desc: "تحويل مقالات إلى فيديوهات جذابة.", rating: 5},
+    {name: "DeepL", desc: "ترجمة احترافية دقيقة وسريعة.", rating: 5},
+    {name: "Quillbot", desc: "إعادة صياغة النصوص باحترافية.", rating: 4},
+    {name: "Replika", desc: "روبوت محادثة ذكي لتطوير الذات.", rating: 5},
+    {name: "Tome", desc: "إنشاء عروض تقديمية تلقائيًا.", rating: 4},
+    {name: "HeyGen", desc: "صناعة فيديوهات بوجوه رقمية.", rating: 5},
+    {name: "Durable AI", desc: "إنشاء مواقع إلكترونية تلقائيًا.", rating: 5},
+    {name: "Fireflies.ai", desc: "تسجيل وتحليل الاجتماعات تلقائيًا.", rating: 4},
+    {name: "Otter.ai", desc: "تفريغ المحادثات والاجتماعات بدقة.", rating: 5},
+    {name: "Murf AI", desc: "تحويل النص إلى صوت بشري طبيعي.", rating: 4},
+    {name: "Cleanup.pictures", desc: "إزالة العناصر غير المرغوبة من الصور.", rating: 5},
+    {name: "Remove.bg", desc: "إزالة خلفيات الصور بسرعة.", rating: 5},
+    {name: "Stockimg.ai", desc: "إنشاء صور مخزون مخصصة.", rating: 4},
+    {name: "Leonardo.ai", desc: "توليد تصميمات فنية احترافية.", rating: 5},
+    {name: "Gamma.app", desc: "ابتكار عروض تقديمية باستخدام الذكاء الاصطناعي.", rating: 4},
+    {name: "Simplified", desc: "منصة شاملة للتصميم وكتابة المحتوى.", rating: 5}
+  ];
+
+  let visibleTools = 5;
+
+  function renderTools() {
+    const list = document.getElementById("toolsList");
+    list.innerHTML = "";
+    tools.slice(0, visibleTools).forEach(tool => {
+      const stars = "★".repeat(tool.rating) + "☆".repeat(5 - tool.rating);
+      list.innerHTML += `
+        <div class="tool">
+          <h2>${tool.name}</h2>
+          <p>${tool.desc}</p>
+          <div class="rating">${stars}</div>
+          <button class="btn">زيارة الأداة</button>
+        </div>`;
+    });
+  }
+
+  function showMore() {
+    visibleTools = tools.length;
+    renderTools();
+    document.querySelector("button.btn").style.display = "none";
+  }
+
+  function toggleLang() {
+    alert("ميزة تغيير اللغة ستُضاف لاحقًا 😊");
+  }
+
+  renderTools();
+</script>
+
+</body>
+</html>
